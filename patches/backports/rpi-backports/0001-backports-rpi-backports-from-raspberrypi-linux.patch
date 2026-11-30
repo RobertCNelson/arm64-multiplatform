@@ -1,6 +1,6 @@
-From 3d06fbc54b35a677cca7b856cec399fe1cf5f122 Mon Sep 17 00:00:00 2001
+From 7766a6d49911ba97abfe6b5f50b9e1e2be4321cd Mon Sep 17 00:00:00 2001
 From: Robert Nelson <robertcnelson@gmail.com>
-Date: Tue, 17 Nov 2026 12:04:38 -0600
+Date: Mon, 30 Nov 2026 14:19:51 -0600
 Subject: [PATCH] backports rpi-backports from raspberrypi-linux
 
 Reference: rpi-6.18.y

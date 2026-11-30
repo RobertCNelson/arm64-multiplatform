@@ -1,9 +1,9 @@
-From f3bf9282fb621c076d826b1a5a3c29198bef9f08 Mon Sep 17 00:00:00 2001
+From 8b906b2d31f4e595be747dab7cd2e0f38a98d0f4 Mon Sep 17 00:00:00 2001
 From: Robert Nelson <robertcnelson@gmail.com>
-Date: Tue, 17 Nov 2026 12:05:20 -0600
+Date: Mon, 30 Nov 2026 14:24:04 -0600
 Subject: [PATCH] backports uio from linux
 
-Reference: v6.6.162
+Reference: v6.6.163
 Signed-off-by: Robert Nelson <robertcnelson@gmail.com>
 ---
  drivers/uio/uio_pruss.c | 6 ++----
