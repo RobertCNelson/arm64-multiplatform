@@ -35,16 +35,18 @@ WIRELESS_REGDB="2026-09-03"
 FIRMWARE_TAG="20261019"
 #regenerate_linux_firmware=enable
 
+#https://mirrors.edge.kernel.org/pub/linux/kernel/projects/rt/6.12/
+kernel_rt=".119-rt25"
+#regenerate_rt_patchset=enable
+
 #Kernel
 linux_repo="https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux.git"
 linux_stable_repo="https://kernel.googlesource.com/pub/scm/linux/kernel/git/stable/linux.git"
 #
 KERNEL_REL=6.12
-KERNEL_TAG=${KERNEL_REL}.116
-#https://mirrors.edge.kernel.org/pub/linux/kernel/projects/rt/6.12/
-kernel_rt=".116-rt22"
+KERNEL_TAG=${KERNEL_REL}.119
 #Kernel Build
-BUILD=${build_prefix}69
+BUILD=${build_prefix}69.1
 
 #git branch
 BRANCH="${branch_prefix}${KERNEL_REL}${branch_postfix}"
@@ -56,6 +58,6 @@ BeagleBoard_DeviceTrees_branch="v6.12.x"
 #regenerate_BeagleBoard_DeviceTrees=enable
 rpi_backports="rpi-6.12.y"
 #regenerate_rpi_backports=enable
-uio_backports="v6.6.162"
+uio_backports="linux-6.6.y"
 #regenerate_uio_backports=enable
 #

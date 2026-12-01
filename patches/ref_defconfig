@@ -1,6 +1,6 @@
 #
 # Automatically generated file; DO NOT EDIT.
-# Linux/arm64 6.12.116 Kernel Configuration
+# Linux/arm64 6.12.119 Kernel Configuration
 #
 CONFIG_CC_VERSION_TEXT="aarch64-linux-gcc (GCC) 14.4.0"
 CONFIG_CC_IS_GCC=y
@@ -2490,7 +2490,6 @@ CONFIG_AHCI_MVEBU=y
 CONFIG_AHCI_XGENE=y
 CONFIG_AHCI_QORIQ=y
 # CONFIG_SATA_AHCI_SEATTLE is not set
-# CONFIG_SATA_INIC162X is not set
 # CONFIG_SATA_ACARD_AHCI is not set
 CONFIG_SATA_SIL24=y
 CONFIG_ATA_SFF=y
