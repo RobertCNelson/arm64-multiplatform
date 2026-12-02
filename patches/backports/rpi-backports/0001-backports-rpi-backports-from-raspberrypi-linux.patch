@@ -1,6 +1,6 @@
-From aa891750e8d4af15c0b20f9a0ff301339158991c Mon Sep 17 00:00:00 2001
+From 9c2cec3489895e4bbf128534f8cc29ecd1ee422d Mon Sep 17 00:00:00 2001
 From: Robert Nelson <robertcnelson@gmail.com>
-Date: Mon, 30 Nov 2026 12:13:57 -0600
+Date: Wed, 2 Dec 2026 09:21:53 -0600
 Subject: [PATCH] backports rpi-backports from raspberrypi-linux
 
 Reference: rpi-7.4.y

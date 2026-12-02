@@ -44,7 +44,7 @@ KERNEL_TAG=${KERNEL_REL}-rc5
 #https://mirrors.edge.kernel.org/pub/linux/kernel/projects/rt/x.y/
 kernel_rt=".X-rtY"
 #Kernel Build
-BUILD=${build_prefix}5
+BUILD=${build_prefix}5.1
 
 #git branch
 BRANCH="${branch_prefix}${KERNEL_REL}${branch_postfix}"
@@ -56,6 +56,6 @@ BeagleBoard_DeviceTrees_branch="v7.4.x"
 #regenerate_BeagleBoard_DeviceTrees=enable
 rpi_backports="rpi-7.4.y"
 #regenerate_rpi_backports=enable
-uio_backports="v6.6.163"
+uio_backports="linux-6.6.y"
 #regenerate_uio_backports=enable
 #
