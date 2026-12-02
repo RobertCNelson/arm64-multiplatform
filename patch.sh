@@ -695,6 +695,8 @@ drivers () {
 	dir 'drivers/mspm0'
 
 	dir 'drivers/cpufreq'
+
+	dir 'mainline/usb_misc'
 }
 
 ###
