@@ -1,11 +1,11 @@
-From 7613e8c882bffa9b5fd6add50bc9e39e735b3bbc Mon Sep 17 00:00:00 2001
+From 84ae59b283352d502d07eb6a43f1c739d2239058 Mon Sep 17 00:00:00 2001
 From: Robert Nelson <robertcnelson@gmail.com>
-Date: Wed, 2 Dec 2026 09:18:50 -0600
+Date: Mon, 7 Dec 2026 09:16:29 -0600
 Subject: [PATCH] Add BeagleBoard.org Device Tree Changes
 
 https://github.com/beagleboard/BeagleBoard-DeviceTrees/tree/v7.4.x
 
-https://github.com/beagleboard/BeagleBoard-DeviceTrees/commit/5d3a7457e4a7131188b638f2378d1ebb28680887
+https://github.com/beagleboard/BeagleBoard-DeviceTrees/commit/c2c00db37db49b7529f042c6fd7753b641b50dec
 Signed-off-by: Robert Nelson <robertcnelson@gmail.com>
 ---
  arch/arm/boot/dts/ti/omap/AM3359-PWM012.dtso  |   80 ++
@@ -29,7 +29,7 @@ Signed-off-by: Robert Nelson <robertcnelson@gmail.com>
  arch/arm/boot/dts/ti/omap/BB-EQEP1.dtso       |   39 +
  arch/arm/boot/dts/ti/omap/BB-EQEP2.dtso       |   39 +
  arch/arm/boot/dts/ti/omap/BB-EQEP2B.dtso      |   39 +
- .../boot/dts/ti/omap/BB-GREEN-HDMI-00A0.dtso  |  156 +++
+ .../boot/dts/ti/omap/BB-GREEN-HDMI-00A0.dtso  |  165 +++
  .../dts/ti/omap/BB-HDMI-IT66121-00A0.dtso     |  235 ++++
  .../dts/ti/omap/BB-HDMI-IT66122-00A0.dtso     |  231 ++++
  .../dts/ti/omap/BB-HDMI-TDA998x-00A0.dtso     |  194 +++
@@ -88,6 +88,7 @@ Signed-off-by: Robert Nelson <robertcnelson@gmail.com>
  .../dts/ti/omap/am57xx-beagle-x15-revc.dts    |    5 +
  .../boot/dts/ti/omap/am57xx-beagle-x15.dts    |    5 +
  .../arm/boot/dts/ti/omap/bbai-bone-buses.dtsi |   75 ++
+ arch/arm/boot/dts/ti/omap/omap36xx.dtsi       |    2 +-
  arch/arm64/boot/dts/ti/Makefile               |   74 ++
  .../k3-am62-pocketbeagle2-ardupilot-cape.dtso |  236 ++++
  .../dts/ti/k3-am62-pocketbeagle2-led-all.dtso |  459 +++++++
@@ -150,9 +151,9 @@ Signed-off-by: Robert Nelson <robertcnelson@gmail.com>
  ...eai64-cpts-extts2-p8_15-perout0-p8_19.dtso |   93 ++
  ...721e-beagleboneai64-cpts-extts2-p8_15.dtso |   71 ++
  ...21e-beagleboneai64-cpts-perout0-p8_19.dtso |   70 ++
- .../dts/ti/k3-j721e-beagleboneai64-ecap0.dtso |   40 +
- .../dts/ti/k3-j721e-beagleboneai64-ecap1.dtso |   40 +
- .../dts/ti/k3-j721e-beagleboneai64-ecap2.dtso |   40 +
+ .../dts/ti/k3-j721e-beagleboneai64-ecap0.dtso |   49 +
+ .../dts/ti/k3-j721e-beagleboneai64-ecap1.dtso |   49 +
+ .../dts/ti/k3-j721e-beagleboneai64-ecap2.dtso |   49 +
  .../dts/ti/k3-j721e-beagleboneai64-eqep0.dtso |   57 +
  .../dts/ti/k3-j721e-beagleboneai64-eqep1.dtso |   57 +
  .../ti/k3-j721e-beagleboneai64-io-pins.dtso   |   37 +
@@ -180,7 +181,7 @@ Signed-off-by: Robert Nelson <robertcnelson@gmail.com>
  arch/arm64/boot/dts/ti/k3-pinctrl.h           |    2 +
  .../dt-bindings/clock/thead,th1520-clk-ap.h   |   10 +
  include/dt-bindings/phy/phy.h                 |    1 +
- 172 files changed, 14459 insertions(+), 35 deletions(-)
+ 173 files changed, 14496 insertions(+), 36 deletions(-)
  create mode 100644 arch/arm/boot/dts/ti/omap/AM3359-PWM012.dtso
  create mode 100644 arch/arm/boot/dts/ti/omap/AM335X-PRU-UIO-00A0.dtso
  create mode 100644 arch/arm/boot/dts/ti/omap/BB-ADC-00A0.dtso
@@ -2742,10 +2743,10 @@ index 000000000000..7bac4a23d6c4
 +};
 diff --git a/arch/arm/boot/dts/ti/omap/BB-GREEN-HDMI-00A0.dtso b/arch/arm/boot/dts/ti/omap/BB-GREEN-HDMI-00A0.dtso
 new file mode 100644
-index 000000000000..9bd57aa78478
+index 000000000000..7fbfb0132339
 --- /dev/null
 +++ b/arch/arm/boot/dts/ti/omap/BB-GREEN-HDMI-00A0.dtso
-@@ -0,0 +1,156 @@
+@@ -0,0 +1,165 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * 2017 Copyright (c) Seeed Technology Inc.  All right reserved.
@@ -2761,6 +2762,15 @@ index 000000000000..9bd57aa78478
 +
 +#include <dt-bindings/pinctrl/am33xx.h>
 +#include <dt-bindings/interrupt-controller/irq.h>
++
++/*
++ * Helper to show loaded overlays under: /proc/device-tree/chosen/overlays/
++ */
++&{/chosen} {
++	overlays {
++		BB-GREEN-HDMI-00A0.kernel = __TIMESTAMP__;
++	};
++};
 +
 +&{/} {
 +	hdmi0: connector-hdmi {
@@ -7149,6 +7159,19 @@ index 000000000000..983854bfc1e2
 +	pinctrl-names = "default";
 +	pinctrl-0 = <&bborg_comms_can_pins>;
 +};
+diff --git a/arch/arm/boot/dts/ti/omap/omap36xx.dtsi b/arch/arm/boot/dts/ti/omap/omap36xx.dtsi
+index c217094b50ab..6df66eb7e7ee 100644
+--- a/arch/arm/boot/dts/ti/omap/omap36xx.dtsi
++++ b/arch/arm/boot/dts/ti/omap/omap36xx.dtsi
+@@ -92,7 +92,7 @@ uart4: serial@49042000 {
+ 			clock-frequency = <48000000>;
+ 		};
+ 
+-		abb_mpu_iva: regulator-abb-mpu {
++		abb_mpu_iva: regulator-abb-mpu@483072f0 {
+ 			compatible = "ti,abb-v1";
+ 			regulator-name = "abb_mpu_iva";
+ 			#address-cells = <0>;
 diff --git a/arch/arm64/boot/dts/ti/Makefile b/arch/arm64/boot/dts/ti/Makefile
 index da654153a35b..c7c620413e5e 100644
 --- a/arch/arm64/boot/dts/ti/Makefile
@@ -14540,10 +14563,10 @@ index 000000000000..c00ff9bbeed5
 +};
 diff --git a/arch/arm64/boot/dts/ti/k3-j721e-beagleboneai64-ecap0.dtso b/arch/arm64/boot/dts/ti/k3-j721e-beagleboneai64-ecap0.dtso
 new file mode 100644
-index 000000000000..c2e253b69a0f
+index 000000000000..a6ea2afc925d
 --- /dev/null
 +++ b/arch/arm64/boot/dts/ti/k3-j721e-beagleboneai64-ecap0.dtso
-@@ -0,0 +1,40 @@
+@@ -0,0 +1,49 @@
 +// SPDX-License-Identifier: GPL-2.0-only OR MIT
 +/*
 + * Copyright (C) 2026 Pranav Raja
@@ -14557,6 +14580,15 @@ index 000000000000..c2e253b69a0f
 +#include <dt-bindings/interrupt-controller/arm-gic.h>
 +#include <dt-bindings/soc/ti,sci_pm_domain.h>
 +#include "k3-pinctrl.h"
++
++/*
++ * Helper to show loaded overlays under: /proc/device-tree/chosen/overlays/
++ */
++&{/chosen} {
++	overlays {
++		k3-j721e-beagleboneai64-ecap0.kernel = __TIMESTAMP__;
++	};
++};
 +
 +&main_pmx0 {
 +	ecap0_pins_default: ecap0-pins-default {
@@ -14586,10 +14618,10 @@ index 000000000000..c2e253b69a0f
 +};
 diff --git a/arch/arm64/boot/dts/ti/k3-j721e-beagleboneai64-ecap1.dtso b/arch/arm64/boot/dts/ti/k3-j721e-beagleboneai64-ecap1.dtso
 new file mode 100644
-index 000000000000..5b25fec53bcc
+index 000000000000..72f4ffb26303
 --- /dev/null
 +++ b/arch/arm64/boot/dts/ti/k3-j721e-beagleboneai64-ecap1.dtso
-@@ -0,0 +1,40 @@
+@@ -0,0 +1,49 @@
 +// SPDX-License-Identifier: GPL-2.0-only OR MIT
 +/*
 + * Copyright (C) 2026 Pranav Raja
@@ -14603,6 +14635,15 @@ index 000000000000..5b25fec53bcc
 +#include <dt-bindings/interrupt-controller/arm-gic.h>
 +#include <dt-bindings/soc/ti,sci_pm_domain.h>
 +#include "k3-pinctrl.h"
++
++/*
++ * Helper to show loaded overlays under: /proc/device-tree/chosen/overlays/
++ */
++&{/chosen} {
++	overlays {
++		k3-j721e-beagleboneai64-ecap1.kernel = __TIMESTAMP__;
++	};
++};
 +
 +&main_pmx0 {
 +	ecap1_pins_default: ecap1-pins-default {
@@ -14632,10 +14673,10 @@ index 000000000000..5b25fec53bcc
 +};
 diff --git a/arch/arm64/boot/dts/ti/k3-j721e-beagleboneai64-ecap2.dtso b/arch/arm64/boot/dts/ti/k3-j721e-beagleboneai64-ecap2.dtso
 new file mode 100644
-index 000000000000..2388171b9ed7
+index 000000000000..798e4fe1be50
 --- /dev/null
 +++ b/arch/arm64/boot/dts/ti/k3-j721e-beagleboneai64-ecap2.dtso
-@@ -0,0 +1,40 @@
+@@ -0,0 +1,49 @@
 +// SPDX-License-Identifier: GPL-2.0-only OR MIT
 +/*
 + * Copyright (C) 2026 Pranav Raja
@@ -14649,6 +14690,15 @@ index 000000000000..2388171b9ed7
 +#include <dt-bindings/interrupt-controller/arm-gic.h>
 +#include <dt-bindings/soc/ti,sci_pm_domain.h>
 +#include "k3-pinctrl.h"
++
++/*
++ * Helper to show loaded overlays under: /proc/device-tree/chosen/overlays/
++ */
++&{/chosen} {
++	overlays {
++		k3-j721e-beagleboneai64-ecap2.kernel = __TIMESTAMP__;
++	};
++};
 +
 +&main_pmx0 {
 +	ecap2_pins_default: ecap2-pins-default {

@@ -1,6 +1,6 @@
-From cbf0ea752820ab27a7be5a1440526a96aa8f7195 Mon Sep 17 00:00:00 2001
+From d86cedb0f6e8e37b389bbb33467290fb43323866 Mon Sep 17 00:00:00 2001
 From: Robert Nelson <robertcnelson@gmail.com>
-Date: Wed, 2 Dec 2026 09:32:24 -0600
+Date: Mon, 7 Dec 2026 09:09:17 -0600
 Subject: [PATCH] backports uio from linux
 
 Reference: linux-6.6.y
