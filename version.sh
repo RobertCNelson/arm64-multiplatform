@@ -46,7 +46,7 @@ linux_stable_repo="https://kernel.googlesource.com/pub/scm/linux/kernel/git/stab
 KERNEL_REL=6.6
 KERNEL_TAG=${KERNEL_REL}.163
 #Kernel Build
-BUILD=${build_prefix}66.1
+BUILD=${build_prefix}67
 
 #git branch
 BRANCH="${branch_prefix}${KERNEL_REL}${branch_postfix}"
