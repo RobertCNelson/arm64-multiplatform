@@ -1,9 +1,9 @@
-From 1bc9d5b27fe8a7d4a923bf2436ecbc8d44b60bbe Mon Sep 17 00:00:00 2001
+From a316370386cba54b1752315e1653769abab68cbb Mon Sep 17 00:00:00 2001
 From: Robert Nelson <robertcnelson@gmail.com>
-Date: Thu, 8 Oct 2026 18:50:58 -0500
+Date: Tue, 8 Dec 2026 11:41:57 -0600
 Subject: [PATCH] linux-firmware: add firmware for embedded cores
 
-https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/log/?h=20260916
+https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/log/?h=20261019
 Signed-off-by: Robert Nelson <robertcnelson@gmail.com>
 ---
  firmware/cadence/mhdp8546.bin | Bin 0 -> 131072 bytes
