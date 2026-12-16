@@ -1,0 +1,26 @@
+From b2cd478440da8abf579efc352a38f995e316f2cf Mon Sep 17 00:00:00 2001
+From: Robert Nelson <robertcnelson@gmail.com>
+Date: Wed, 16 Dec 2026 09:48:59 -0600
+Subject: [PATCH 15/15] 7.4.x: fix dma_fence_init
+
+Signed-off-by: Robert Nelson <robertcnelson@gmail.com>
+---
+ drivers/accel/thames/thames_job.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/accel/thames/thames_job.c b/drivers/accel/thames/thames_job.c
+index 33c9063782ac..22beb0c0aea8 100644
+--- a/drivers/accel/thames/thames_job.c
++++ b/drivers/accel/thames/thames_job.c
+@@ -432,7 +432,7 @@ static struct dma_fence *thames_job_run(struct drm_sched_job *sched_job)
+ 	job->seqno = ++core->emit_seqno;
+ 	if (!dma_fence_was_initialized(job->done_fence))
+ 		dma_fence_init(job->done_fence, &thames_fence_ops, &core->fence_lock,
+-			       core->fence_context, job->seqno, 0);
++			       core->fence_context, job->seqno);
+ 
+ 	ret = thames_job_hw_submit(core, job);
+ 	if (ret) {
+-- 
+2.55.0
+
