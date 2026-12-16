@@ -1,0 +1,44 @@
+From 478343c14ab2e9439ced468e9d356ca9aa07089b Mon Sep 17 00:00:00 2001
+From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Date: Sun, 29 Nov 2026 12:35:35 +0100
+Subject: [PATCH 02/14] dt-bindings: remoteproc: k3-dsp: Allow a second
+ sub-mailbox
+
+Allow specifying a second sub-mailbox that could be used by the firmware
+in addition to the first one, which is taken by remoteproc.
+
+This is required by firmware that doesn't use rpmsg for their
+communication with the Linux kernel.
+
+Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+---
+ .../bindings/remoteproc/ti,k3-dsp-rproc.yaml         | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
+index 278b88b7f906..61aa27a6bdb8 100644
+--- a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
++++ b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
+@@ -51,10 +51,14 @@ properties:
+ 
+   mboxes:
+     description: |
+-      OMAP Mailbox specifier denoting the sub-mailbox, to be used for
+-      communication with the remote processor. This property should match
+-      with the sub-mailbox node used in the firmware image.
+-    maxItems: 1
++      OMAP Mailbox specifiers denoting the sub-mailboxes to be used for
++      communication with the remote processor. These should match the
++      sub-mailbox nodes used in the firmware image.
++    minItems: 1
++    items:
++      - description: sub-mailbox used by the remoteproc core
++      - description: sub-mailbox used by firmware that communicates with the
++          host by other means than RPMsg
+ 
+   memory-region:
+     minItems: 2
+-- 
+2.55.0
+

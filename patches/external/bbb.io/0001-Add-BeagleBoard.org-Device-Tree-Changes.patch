@@ -1,11 +1,11 @@
-From 42ebb5b173e2cdbc9c3e84e5fbdff7f7166986eb Mon Sep 17 00:00:00 2001
+From a1ae99810db1e378270989d84d6ded0af4c66ef0 Mon Sep 17 00:00:00 2001
 From: Robert Nelson <robertcnelson@gmail.com>
-Date: Sun, 13 Dec 2026 17:59:02 -0600
+Date: Wed, 16 Dec 2026 09:25:18 -0600
 Subject: [PATCH] Add BeagleBoard.org Device Tree Changes
 
 https://github.com/beagleboard/BeagleBoard-DeviceTrees/tree/v7.4.x
 
-https://github.com/beagleboard/BeagleBoard-DeviceTrees/commit/c9914215df6363ba9119e034c3a37ae9ed7daa6d
+https://github.com/beagleboard/BeagleBoard-DeviceTrees/commit/c8a5cb4f1870775dcfb69b137de25f4b81551caa
 Signed-off-by: Robert Nelson <robertcnelson@gmail.com>
 ---
  arch/arm/boot/dts/ti/omap/AM3359-PWM012.dtso  |   80 ++
@@ -16415,7 +16415,7 @@ index d5fd30a01032..960b89ba1ac5 100644
  		compatible = "bosch,m_can";
  		reg = <0x00 0x02701000 0x00 0x200>,
 diff --git a/arch/arm64/boot/dts/ti/k3-j722s-main.dtsi b/arch/arm64/boot/dts/ti/k3-j722s-main.dtsi
-index 5a5b9a1bfd9e..199c8652bcde 100644
+index b6c951a1dd74..d12c6c23fa9e 100644
 --- a/arch/arm64/boot/dts/ti/k3-j722s-main.dtsi
 +++ b/arch/arm64/boot/dts/ti/k3-j722s-main.dtsi
 @@ -173,8 +173,9 @@ ti_csi2rx1: ticsi2rx@30122000 {
@@ -16455,7 +16455,7 @@ index 5a5b9a1bfd9e..199c8652bcde 100644
  		status = "disabled";
  
 diff --git a/arch/arm64/boot/dts/ti/k3-j722s.dtsi b/arch/arm64/boot/dts/ti/k3-j722s.dtsi
-index dd04accfc518..07aeb4fc1d92 100644
+index cafc033d8f3e..382637f1f3f6 100644
 --- a/arch/arm64/boot/dts/ti/k3-j722s.dtsi
 +++ b/arch/arm64/boot/dts/ti/k3-j722s.dtsi
 @@ -55,6 +55,7 @@ cpu0: cpu@0 {
