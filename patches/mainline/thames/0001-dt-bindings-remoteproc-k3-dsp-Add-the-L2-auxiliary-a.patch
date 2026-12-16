@@ -1,0 +1,49 @@
+From 621927de5def51d22e3d9e214a3c8003962afacd Mon Sep 17 00:00:00 2001
+From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Date: Sun, 29 Nov 2026 12:35:34 +0100
+Subject: [PATCH 01/14] dt-bindings: remoteproc: k3-dsp: Add the L2 auxiliary
+ and DRU regions
+
+Besides the existing L2 SRAM region, at least some C7x DSPs in K3 SoCs
+have an additional region called in the documentation "AUX L2 SRAM".
+This is just some more SRAM that is accessed separately.
+
+Also add the memory region for the control registers of the DRU (Data
+Routing Unit), which allow starting DMA transactions and polling for
+their completion.
+
+The two entries are optional, so existing device trees still validate,
+and are allowed only for the ti,am62a-c7xv-dsp compatible, the C7x
+generation that has them.
+
+Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+---
+ .../devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml     | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
+index 8b1ed384ef22..278b88b7f906 100644
+--- a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
++++ b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
+@@ -122,11 +122,17 @@ allOf:
+     then:
+       properties:
+         reg:
++          minItems: 1
+           items:
+             - description: Address and Size of the L2 SRAM internal memory region
++            - description: Address and Size of the auxiliary L2 SRAM aperture
++            - description: Address and Size of the DRU real-time register page
+         reg-names:
++          minItems: 1
+           items:
+             - const: l2sram
++            - const: l2aux
++            - const: dru
+ 
+   - $ref: /schemas/arm/keystone/ti,k3-sci-common.yaml#
+ 
+-- 
+2.55.0
+

@@ -1,0 +1,72 @@
+From 7f7d49d4f72b3cb9787dc8d74f9ec5e62752e74f Mon Sep 17 00:00:00 2001
+From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Date: Sun, 29 Nov 2026 12:35:46 +0100
+Subject: [PATCH 13/14] arm64: dts: ti: k3-j722s: Add the AUX L2 SRAM and DRU
+ regions
+
+The DRM accel Thames driver maps each core's auxiliary L2 SRAM and the
+DRU's channel registers into the Contexts it creates, so the DSP nodes
+carry these two regions besides the L2 SRAM, and the bus gains ranges
+for them. The auxiliary L2 is 256 KiB of SRAM in a 512 KiB aperture; a
+read past it faults, so the reg entry covers the SRAM only.
+
+Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+---
+ arch/arm64/boot/dts/ti/k3-j722s-main.dtsi | 16 ++++++++++++----
+ arch/arm64/boot/dts/ti/k3-j722s.dtsi      |  4 ++++
+ 2 files changed, 16 insertions(+), 4 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/ti/k3-j722s-main.dtsi b/arch/arm64/boot/dts/ti/k3-j722s-main.dtsi
+index 5a5b9a1bfd9e..b6c951a1dd74 100644
+--- a/arch/arm64/boot/dts/ti/k3-j722s-main.dtsi
++++ b/arch/arm64/boot/dts/ti/k3-j722s-main.dtsi
+@@ -385,10 +385,16 @@ main_r5fss0_core0: r5f@78400000 {
+ 		};
+ 	};
+ 
++	/*
++	 * The auxiliary L2 is 256 KiB of SRAM in a 512 KiB aperture; a read
++	 * past it faults.
++	 */
+ 	c7x_0: dsp@7e000000 {
+ 		compatible = "ti,am62a-c7xv-dsp";
+-		reg = <0x00 0x7e000000 0x00 0x00200000>;
+-		reg-names = "l2sram";
++		reg = <0x00 0x7e000000 0x00 0x00200000>,
++		      <0x00 0x7f000000 0x00 0x00040000>,
++		      <0x00 0x7c460000 0x00 0x00020000>;
++		reg-names = "l2sram", "l2aux", "dru";
+ 		resets = <&k3_reset 208 1>;
+ 		firmware-name = "j722s-c71_0-fw";
+ 		ti,sci = <&dmsc>;
+@@ -399,8 +405,10 @@ c7x_0: dsp@7e000000 {
+ 
+ 	c7x_1: dsp@7e200000 {
+ 		compatible = "ti,am62a-c7xv-dsp";
+-		reg = <0x00 0x7e200000 0x00 0x00200000>;
+-		reg-names = "l2sram";
++		reg = <0x00 0x7e200000 0x00 0x00200000>,
++		      <0x00 0x7f800000 0x00 0x00040000>,
++		      <0x00 0x7d460000 0x00 0x00020000>;
++		reg-names = "l2sram", "l2aux", "dru";
+ 		resets = <&k3_reset 268 1>;
+ 		firmware-name = "j722s-c71_1-fw";
+ 		ti,sci = <&dmsc>;
+diff --git a/arch/arm64/boot/dts/ti/k3-j722s.dtsi b/arch/arm64/boot/dts/ti/k3-j722s.dtsi
+index dd04accfc518..cafc033d8f3e 100644
+--- a/arch/arm64/boot/dts/ti/k3-j722s.dtsi
++++ b/arch/arm64/boot/dts/ti/k3-j722s.dtsi
+@@ -185,6 +185,10 @@ cbass_main: bus@f0000 {
+ 			 <0x00 0x78500000 0x00 0x78500000 0x00 0x00008000>, /* MAIN R5FSS0 BTCM */
+ 			 <0x00 0x7e000000 0x00 0x7e000000 0x00 0x00200000>, /* C7X_0 L2SRAM */
+ 			 <0x00 0x7e200000 0x00 0x7e200000 0x00 0x00200000>, /* C7X_1 L2SRAM */
++			 <0x00 0x7f000000 0x00 0x7f000000 0x00 0x00080000>, /* C7X_0 L2 aux */
++			 <0x00 0x7f800000 0x00 0x7f800000 0x00 0x00080000>, /* C7X_1 L2 aux */
++			 <0x00 0x7c460000 0x00 0x7c460000 0x00 0x00020000>, /* C7X_0 DRU */
++			 <0x00 0x7d460000 0x00 0x7d460000 0x00 0x00020000>, /* C7X_1 DRU */
+ 			 <0x01 0x00000000 0x01 0x00000000 0x00 0x00310000>, /* A53 PERIPHBASE */
+ 			 <0x05 0x00000000 0x05 0x00000000 0x01 0x00000000>, /* FSS0 DAT3 */
+ 			 <0x06 0x00000000 0x06 0x00000000 0x01 0x00000000>, /* PCIe0 DAT1 */
+-- 
+2.55.0
+

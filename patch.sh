@@ -99,6 +99,9 @@ mainline_patches () {
 	dir 'mainline/beagleboneblackrevd'
 
 	dir 'mainline/tidss'
+
+	#b4 am https://lore.kernel.org/all/20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net/
+	dir 'mainline/thames'
 	#exit 2
 }
 

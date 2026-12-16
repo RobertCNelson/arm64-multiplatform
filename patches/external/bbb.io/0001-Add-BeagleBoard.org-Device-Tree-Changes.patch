@@ -1,11 +1,11 @@
-From 8b1e4cc497e0bd26fecc4a199c2fde8b130679b2 Mon Sep 17 00:00:00 2001
+From 51d6a9b5985de19099a4b75a9716ab3e35bc0099 Mon Sep 17 00:00:00 2001
 From: Robert Nelson <robertcnelson@gmail.com>
-Date: Mon, 14 Dec 2026 10:17:09 -0600
+Date: Wed, 16 Dec 2026 10:37:16 -0600
 Subject: [PATCH] Add BeagleBoard.org Device Tree Changes
 
 https://github.com/beagleboard/BeagleBoard-DeviceTrees/tree/v7.3.x
 
-https://github.com/beagleboard/BeagleBoard-DeviceTrees/commit/600e3d626a2bc38d017b2e0eec6b960791f398ff
+https://github.com/beagleboard/BeagleBoard-DeviceTrees/commit/3bd6c50d4d457de18f496b0a76bbe36f2ed75502
 Signed-off-by: Robert Nelson <robertcnelson@gmail.com>
 ---
  arch/arm/boot/dts/ti/omap/AM3359-PWM012.dtso  |   80 ++
@@ -16412,7 +16412,7 @@ index d5fd30a01032..e108fbf5cc61 100644
  		compatible = "bosch,m_can";
  		reg = <0x00 0x02701000 0x00 0x200>,
 diff --git a/arch/arm64/boot/dts/ti/k3-j722s.dtsi b/arch/arm64/boot/dts/ti/k3-j722s.dtsi
-index dd04accfc518..07aeb4fc1d92 100644
+index cafc033d8f3e..382637f1f3f6 100644
 --- a/arch/arm64/boot/dts/ti/k3-j722s.dtsi
 +++ b/arch/arm64/boot/dts/ti/k3-j722s.dtsi
 @@ -55,6 +55,7 @@ cpu0: cpu@0 {
