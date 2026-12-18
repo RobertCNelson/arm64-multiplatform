@@ -33,7 +33,7 @@ WIRELESS_REGDB="2026-09-03"
 #https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/log/?h=main
 #https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/log/powervr?h=main
 #https://packages.debian.org/source/sid/firmware-nonfree
-FIRMWARE_TAG="20261019"
+FIRMWARE_TAG="20261124"
 #regenerate_linux_firmware=enable
 
 #Kernel
@@ -45,7 +45,7 @@ KERNEL_TAG=${KERNEL_REL}-rc7
 #https://mirrors.edge.kernel.org/pub/linux/kernel/projects/rt/x.y/
 kernel_rt=".X-rtY"
 #Kernel Build
-BUILD=${build_prefix}9
+BUILD=${build_prefix}9.1
 
 #git branch
 BRANCH="${branch_prefix}${KERNEL_REL}${branch_postfix}"
