@@ -1,6 +1,6 @@
 # Known Vulnerabilities
 
-- grype database built: 2026-12-19 06:18:18 +0000 UTC
+- grype database built: 2026-12-21 06:26:26 +0000 UTC
 
 ## Linux 7.3.10
 
