@@ -17,7 +17,7 @@ case "$SELECTED_DISTRO" in
 		;;
 	sid)
 		KERNEL_BRANCH="7.3"
-		KERNEL_TAG="7.3.9-1"
+		KERNEL_TAG="7.3.10-1"
 		;;
 	exp)
 		KERNEL_BRANCH="7.4"
