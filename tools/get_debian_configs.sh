@@ -11,16 +11,17 @@ SELECTED_DISTRO="forky"
 case "$SELECTED_DISTRO" in
 	forky)
 		KERNEL_BRANCH="7.3"
-		KERNEL_TAG="7.3.10-1"
+		KERNEL_TAG="7.3.9-1"
 		;;
 	sid)
 		KERNEL_BRANCH="7.3"
-		KERNEL_TAG="7.3.10-1"
+		KERNEL_TAG="7.3.11-1"
 		;;
 	exp)
 		KERNEL_BRANCH="7.4"
 		#KERNEL_TAG="7.2.3-1~exp1"
-		KERNEL_TAG="7.4~rc6-1~exp1"
+		#KERNEL_TAG="7.4~rc6-1~exp1"
+		KERNEL_TAG="7.4-1~exp1"
 		;;
 	*)
 		echo "Error: Invalid selection. Choose 'forky', 'sid', or 'exp'."
