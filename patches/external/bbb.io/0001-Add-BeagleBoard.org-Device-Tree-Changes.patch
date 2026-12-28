@@ -1,6 +1,6 @@
-From 6c928f33e4736ea6c0be7fe885fb5eadf6563758 Mon Sep 17 00:00:00 2001
+From e272532a3e8389759f4f0a3b7fc5a88227fd4681 Mon Sep 17 00:00:00 2001
 From: Robert Nelson <robertcnelson@gmail.com>
-Date: Sat, 19 Dec 2026 13:00:03 -0600
+Date: Mon, 28 Dec 2026 15:06:27 -0600
 Subject: [PATCH] Add BeagleBoard.org Device Tree Changes
 
 https://github.com/beagleboard/BeagleBoard-DeviceTrees/tree/v7.3.x
